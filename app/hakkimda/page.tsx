@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Hakkımda",
@@ -20,11 +21,14 @@ export default function AboutPage() {
       <section className="max-w-[1280px] mx-auto px-6 lg:px-10 py-12 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
           <div className="lg:col-span-5">
-            <div className="aspect-[4/5] max-w-md bg-gradient-to-br from-[#d4dcc9] to-[#e8dfce] flex items-center justify-center sticky top-28">
-              <svg viewBox="0 0 200 200" className="w-3/4 opacity-30" aria-hidden>
-                <circle cx="100" cy="80" r="32" fill="#6b7a5d" />
-                <path d="M 40 180 Q 100 130 160 180" fill="#6b7a5d" />
-              </svg>
+            <div className="aspect-[4/5] max-w-md relative overflow-hidden sticky top-28 bg-gradient-to-br from-[#d4dcc9] to-[#e8dfce]">
+              <Image
+                src="/images/about/psychologist-sticky.jpg"
+                alt="Klinik Psikolog Elif Kaya, samimi portre"
+                fill
+                sizes="(max-width: 1024px) 100vw, 400px"
+                className="object-cover"
+              />
             </div>
           </div>
           <div className="lg:col-span-7 space-y-10">

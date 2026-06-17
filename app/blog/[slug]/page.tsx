@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/db";
 
 type Params = { slug: string };
@@ -62,12 +63,25 @@ export default async function BlogPostPage(
       </header>
 
       <div className="max-w-[820px] mx-auto px-6 lg:px-10 pb-20">
-        <div className="aspect-[16/9] bg-gradient-to-br from-[#d4dcc9] to-[#e8dfce] mb-10 flex items-center justify-center">
-          <svg viewBox="0 0 100 60" className="w-1/3 opacity-30" aria-hidden>
-            <circle cx="50" cy="30" r="22" fill="none" stroke="#6b7a5d" strokeWidth="0.5" />
-            <circle cx="50" cy="30" r="14" fill="none" stroke="#6b7a5d" strokeWidth="0.5" />
-            <circle cx="50" cy="30" r="2" fill="#6b7a5d" />
-          </svg>
+        <div className="aspect-[16/9] relative overflow-hidden mb-10 bg-gradient-to-br from-[#d4dcc9] to-[#e8dfce]">
+          {post.cover_image ? (
+            <Image
+              src={post.cover_image}
+              alt={post.cover_alt ?? post.title}
+              fill
+              priority
+              sizes="(max-width: 820px) 100vw, 820px"
+              className="object-cover"
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <svg viewBox="0 0 100 60" className="w-1/3 opacity-30" aria-hidden>
+                <circle cx="50" cy="30" r="22" fill="none" stroke="#6b7a5d" strokeWidth="0.5" />
+                <circle cx="50" cy="30" r="14" fill="none" stroke="#6b7a5d" strokeWidth="0.5" />
+                <circle cx="50" cy="30" r="2" fill="#6b7a5d" />
+              </svg>
+            </div>
+          )}
         </div>
 
         <div className="prose-content space-y-5 text-[16px] leading-[1.85] text-[#2a2a28]">

@@ -73,6 +73,8 @@ export type BlogPost = {
   author: string;
   published_at: string; // ISO date
   read_minutes: number;
+  cover_image?: string; // path under /images, optional
+  cover_alt?: string; // alt text for cover image
 };
 
 type Store = {
@@ -127,6 +129,23 @@ export function getBlogPosts(): BlogPost[] {
   return [...getStore().blog].sort(
     (a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime()
   );
+}
+
+// Posts selected for the homepage preview — chosen for visual variety
+// (cover_image available) and category spread. Falls back to latest posts
+// if a featured id is missing.
+const FEATURED_POST_IDS = ["blog-1", "blog-5", "blog-6"];
+
+export function getFeaturedBlogPosts(): BlogPost[] {
+  const all = getBlogPosts();
+  const byId = new Map(all.map((p) => [p.id, p]));
+  const featured: BlogPost[] = [];
+  for (const id of FEATURED_POST_IDS) {
+    const p = byId.get(id);
+    if (p) featured.push(p);
+  }
+  if (featured.length === 0) return all.slice(0, 3);
+  return featured;
 }
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
@@ -413,6 +432,8 @@ Terapi, kaygıyı yönetmek için kanıta dayalı pek çok araç sunar. Bilişse
       author: "Dr. Psk. Dan. Elif Kaya",
       published_at: "2026-05-12",
       read_minutes: 5,
+      cover_image: "/images/blog/kaygi.jpg",
+      cover_alt: "Gün doğumunda lotus pozisyonunda meditasyon yapan kadın silueti",
     },
     {
       id: "blog-2",
@@ -449,6 +470,8 @@ Günlük yaşamda öz şefkati geliştirmek için küçük uygulamalar işe yara
       author: "Dr. Psk. Dan. Elif Kaya",
       published_at: "2026-04-15",
       read_minutes: 4,
+      cover_image: "/images/blog/oz-sefkat.jpg",
+      cover_alt: "Eski kitap sayfalarının üzerinde duran tek bir kırmızı gül",
     },
     {
       id: "blog-4",
@@ -487,6 +510,8 @@ Düzenli egzersiz, uyku hijyeni, nefes egzersizleri, farkındalık meditasyonu v
       author: "Dr. Psk. Dan. Elif Kaya",
       published_at: "2026-03-20",
       read_minutes: 6,
+      cover_image: "/images/blog/stres.jpg",
+      cover_alt: "Göl kenarındaki ahşap iskelede yalnız oturan kişi, doğa ve sükûnet",
     },
     {
       id: "blog-6",
@@ -505,6 +530,8 @@ Sosyal destek yas sürecinde kritik öneme sahiptir. Yalnız kalmak bazen gerekl
       author: "Dr. Psk. Dan. Elif Kaya",
       published_at: "2026-03-08",
       read_minutes: 5,
+      cover_image: "/images/blog/yas.jpg",
+      cover_alt: "Şeffaf vazoda tek bir solmuş pembe gül, sıcak ışık ve gölge",
     },
     {
       id: "blog-7",

@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { getServices, getBlogPosts, getFaqs } from "@/lib/db";
+import Image from "next/image";
+import { getServices, getFeaturedBlogPosts, getFaqs } from "@/lib/db";
 import FaqAccordion from "@/components/FaqAccordion";
+import BlogCard from "@/components/BlogCard";
 
 export default function HomePage() {
   const services = getServices();
-  const posts = getBlogPosts().slice(0, 3);
+  const posts = getFeaturedBlogPosts();
   const faqs = getFaqs().slice(0, 4);
 
   return (
@@ -57,24 +59,17 @@ export default function HomePage() {
 
             <div className="lg:col-span-5 fade-up fade-up-3">
               <div className="relative aspect-[4/5] max-w-md mx-auto">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#d4dcc9] to-[#e8dfce] rounded-sm" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <svg viewBox="0 0 200 200" className="w-full h-full p-12" aria-hidden>
-                    <defs>
-                      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#6b7a5d" stopOpacity="0.6" />
-                        <stop offset="100%" stopColor="#6b7a5d" stopOpacity="0.15" />
-                      </linearGradient>
-                    </defs>
-                    <circle cx="100" cy="100" r="78" fill="none" stroke="#6b7a5d" strokeWidth="0.5" opacity="0.4" />
-                    <circle cx="100" cy="100" r="60" fill="none" stroke="#6b7a5d" strokeWidth="0.5" opacity="0.5" />
-                    <circle cx="100" cy="100" r="42" fill="none" stroke="#6b7a5d" strokeWidth="0.5" opacity="0.6" />
-                    <circle cx="100" cy="100" r="22" fill="url(#g1)" />
-                    <circle cx="100" cy="100" r="3" fill="#6b7a5d" />
-                    <path d="M 100 22 Q 130 70 100 100 Q 70 130 100 178" fill="none" stroke="#6b7a5d" strokeWidth="0.5" opacity="0.4" />
-                  </svg>
+                <div className="absolute inset-0 overflow-hidden">
+                  <Image
+                    src="/images/hero/hero-main.jpg"
+                    alt="Gün doğumunda dağların üzerinde kollarını açmış insan silueti, iç huzur ve umut"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 480px"
+                    className="object-cover"
+                  />
                 </div>
-                <div className="absolute -bottom-6 -left-6 bg-white border border-[#e8dfce] p-5 max-w-[200px]">
+                <div className="absolute -bottom-6 -left-6 bg-white border border-[#e8dfce] p-5 max-w-[220px] shadow-sm">
                   <p className="text-[12px] text-[#4a4a45] leading-relaxed italic">
                     "Duygularınızı anlamak, kendinize dönebileceğiniz en kısa yol."
                   </p>
@@ -157,12 +152,15 @@ export default function HomePage() {
         <div className="max-w-[1280px] mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-5">
-              <div className="aspect-[4/5] max-w-sm mx-auto lg:mx-0 bg-gradient-to-br from-[#6b7a5d] to-[#3a4533] flex items-center justify-center relative">
-                <svg viewBox="0 0 200 200" className="w-3/4 h-3/4 opacity-30" aria-hidden>
-                  <circle cx="100" cy="80" r="32" fill="#faf7f2" />
-                  <path d="M 40 180 Q 100 130 160 180" fill="#faf7f2" />
-                </svg>
-                <div className="absolute bottom-4 right-4 text-[10px] font-mono opacity-50">
+              <div className="aspect-[4/5] max-w-sm mx-auto lg:mx-0 relative overflow-hidden">
+                <Image
+                  src="/images/about/psychologist.jpg"
+                  alt="Klinik Psikolog Elif Kaya, profesyonel portre"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 400px"
+                  className="object-cover"
+                />
+                <div className="absolute bottom-4 right-4 text-[10px] font-mono text-white/80 bg-black/30 px-2 py-1">
                   © Dingin Zihin Psikoloji
                 </div>
               </div>
@@ -258,35 +256,7 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {posts.map((p) => (
-              <Link
-                key={p.id}
-                href={`/blog/${p.slug}`}
-                className="card-hover group block bg-white border border-[#e8dfce] overflow-hidden"
-              >
-                <div className="aspect-[16/10] bg-gradient-to-br from-[#d4dcc9] to-[#e8dfce] relative">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <svg viewBox="0 0 100 60" className="w-1/2 opacity-25" aria-hidden>
-                      <circle cx="50" cy="30" r="20" fill="none" stroke="#6b7a5d" strokeWidth="0.5" />
-                      <circle cx="50" cy="30" r="12" fill="none" stroke="#6b7a5d" strokeWidth="0.5" />
-                      <circle cx="50" cy="30" r="2" fill="#6b7a5d" />
-                    </svg>
-                  </div>
-                  <div className="absolute top-4 left-4 bg-white/90 px-2.5 py-1 text-[10px] font-medium tracking-wider uppercase text-[#4a4a45]">
-                    {p.category}
-                  </div>
-                </div>
-                <div className="p-6 lg:p-7">
-                  <div className="text-[11px] text-[#7a7670] mb-2">
-                    {new Date(p.published_at).toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" })} · {p.read_minutes} dk okuma
-                  </div>
-                  <h3 className="text-[18px] font-semibold text-[#2a2a28] leading-snug group-hover:text-[#6b7a5d] transition-colors">
-                    {p.title}
-                  </h3>
-                  <p className="mt-3 text-[13px] text-[#4a4a45] leading-relaxed line-clamp-3">
-                    {p.excerpt}
-                  </p>
-                </div>
-              </Link>
+              <BlogCard key={p.id} post={p} />
             ))}
           </div>
         </div>
